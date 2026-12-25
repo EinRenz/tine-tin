@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#570b17">
+<title>A Christmas ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #780d20;
+  --dark: #26050c;
+  --wine: #4a0915;
+  --gold: #e6c17e;
+  --cream: #f9eee2;
+  --paper: #fff5e9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, #9b1b30 0%, transparent 65%),
+    linear-gradient(145deg, #26050c, #570b17 55%, #30050d);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.flake {
+  position: absolute;
+  top: -30px;
+  color: #fff4e9;
+  opacity: .75;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(35px,110vh,0) rotate(360deg);
+  }
+}
+
+.glow {
+  position: fixed;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #ffb34d;
+  filter: blur(130px);
+  opacity: .12;
+  pointer-events: none;
+}
+
+.glow.one {
+  top: 5%;
+  left: -100px;
+}
+
+.glow.two {
+  bottom: 5%;
+  right: -100px;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+  animation: pageIn .9s ease;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CHRISTMAS DECORATIONS */
+
+.decor {
+  position: absolute;
+  pointer-events: none;
+  color: var(--gold);
+  opacity: .8;
+}
+
+.decor.top-left {
+  top: 18px;
+  left: 20px;
+  font-size: 26px;
+}
+
+.decor.top-right {
+  top: 18px;
+  right: 20px;
+  font-size: 26px;
+}
+
+.decor.bottom-left {
+  bottom: 18px;
+  left: 20px;
+}
+
+.decor.bottom-right {
+  bottom: 18px;
+  right: 20px;
+}
+
+/* FIRST PAGE */
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 45px 26px 35px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background:
+    linear-gradient(145deg,#781426e8,#430711f2);
+  border: 1px solid #e6c17e75;
+  border-radius: 7px;
+  box-shadow:
+    0 25px 90px #0009,
+    inset 0 0 40px #ffb35a0b;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #e6c17e45;
+  pointer-events: none;
+}
+
+.christmas-icon {
+  font-size: 35px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 12px #e6c17e70);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.login-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(49px, 13vw, 65px);
+  font-weight: 400;
+  margin: 12px 0;
+  color: #fff1df;
+  text-shadow: 0 3px 20px #ffcf8960;
+}
+
+.subtitle {
+  color: #e8c7b8;
+  font-size: 11px;
+  line-height: 1.9;
+  letter-spacing: 1px;
+}
+
+.gift-clue {
+  margin: 28px 0 22px;
+  padding: 17px 10px;
+  background: #31050d50;
+  border-top: 1px solid #e6c17e80;
+  border-bottom: 1px solid #e6c17e80;
+}
+
+.gift-clue small {
+  display: block;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 9px;
+}
+
+.gift-clue p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  font-style: italic;
+  color: #fff0e2;
+}
+
+.password-display {
+  display: flex;
+  justify-content: center;
+  gap: 17px;
+  margin: 28px 0;
+}
+
+.dot {
+  height: 12px;
+  width: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  transition: .25s;
+}
+
+.dot.filled {
+  background: var(--gold);
+  box-shadow: 0 0 15px #e6c17e;
+}
+
+.keypad {
+  width: 100%;
+  max-width: 255px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 11px;
+}
+
+.key {
+  height: 55px;
+  border: 1px solid #e6c17e75;
+  border-radius: 5px;
+  color: #fff0df;
+  background: linear-gradient(145deg,#9a2035,#671020);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 0 4px 10px #0003;
+}
+
+.key:active {
+  transform: scale(.93);
+  background: #b42d43;
+}
+
+.key.utility {
+  color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.status {
+  min-height: 22px;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #ffd3a1;
+}
+
+.footer {
+  margin-top: 23px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #e4bd9d;
+}
+
+/* SECOND PAGE */
+
+.letter {
+  width: 100%;
+  max-width: 570px;
+  position: relative;
+  padding: 43px 32px;
+  background:
+    radial-gradient(ellipse at top, #fffaf0, transparent 70%),
+    var(--paper);
+  color: #49242a;
+  border: 2px solid #d4ae70;
+  box-shadow: 0 25px 90px #0009;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #a87a594d;
+  pointer-events: none;
+}
+
+.letter-content {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-top {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a26a45;
+}
+
+.letter-decoration {
+  margin: 20px 0;
+  text-align: center;
+  font-size: 31px;
+}
+
+.letter-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 12vw, 67px);
+  font-weight: 400;
+  text-align: center;
+  color: #8e172c;
+}
+
+.letter-subtitle {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: #a77b62;
+  margin: 8px 0 35px;
+}
+
+.letter-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  line-height: 1.95;
+  color: #50363a;
+  min-height: 190px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cursor {
+  display: inline-block;
+  width: 1px;
+  height: 17px;
+  background: #9c3b40;
+  animation: blink .8s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.signature {
+  margin-top: 30px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  color: #9c283c;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.signature.show {
+  opacity: 1;
+}
+
+.continue {
+  display: block;
+  margin: 28px auto 0;
+  padding: 13px 30px;
+  border: 1px solid #c29b61;
+  background: linear-gradient(135deg,#8c182b,#5c0b19);
+  color: #fff0dd;
+  font-family: 'DM Sans',sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: .4s;
+}
+
+.continue.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.music-note {
+  text-align: center;
+  margin-top: 24px;
+  color: #a67b62;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+@media(max-width:420px) {
+  .login-card {
+    padding: 40px 19px 30px;
+  }
+
+  .letter {
+    padding: 38px 24px;
+  }
+
+  .letter-body {
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="snow" id="snow"></div>
+
+<audio id="backgroundMusic" src="music.mp3" preload="auto" loop></audio>
+
+<!-- FIRST PAGE -->
+
+<section class="page active" id="pageOne">
+
+<div class="login-card">
+
+<span class="decor top-left">✦</span>
+<span class="decor top-right">❄</span>
+<span class="decor bottom-left">❧</span>
+<span class="decor bottom-right">✧</span>
+
+<div class="christmas-icon">🎄</div>
+
+<p class="eyebrow">A Christmas message</p>
+
+<h1 class="login-title">A letter made for you</h1>
+
+<p class="subtitle">
+long message a head
+<br>But first, a little password.
+</p>
+
+<div class="gift-clue">
+<small>YOUR LITTLE CLUE</small>
+<p>Someone's birthday in December. ♡</p>
+</div>
+
+<div class="password-display">
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
+
+<div class="keypad">
+
+<button class="key" onclick="pressNumber('1')">1</button>
+<button class="key" onclick="pressNumber('2')">2</button>
+<button class="key" onclick="pressNumber('3')">3</button>
+
+<button class="key" onclick="pressNumber('4')">4</button>
+<button class="key" onclick="pressNumber('5')">5</button>
+<button class="key" onclick="pressNumber('6')">6</button>
+
+<button class="key" onclick="pressNumber('7')">7</button>
+<button class="key" onclick="pressNumber('8')">8</button>
+<button class="key" onclick="pressNumber('9')">9</button>
+
+<button class="key utility" onclick="clearPassword()">CLEAR</button>
+<button class="key" onclick="pressNumber('0')">0</button>
+<button class="key utility" onclick="deleteNumber()">DELETE</button>
+
+</div>
+
+<p class="status" id="status"></p>
+
+<p class="footer">Wrapped with love, just for you. ♡</p>
+
+</div>
+</section>
+
+<!-- SECOND PAGE -->
+
+<section class="page" id="pageTwo">
+
+<div class="letter">
+
+<div class="letter-content">
+
+<p class="letter-top">✦ A CHRISTMAS LETTER ✦</p>
+
+<div class="letter-decoration">🎄</div>
+
+<h1 class="letter-title">Merry Christmas</h1>
+
+<p class="letter-subtitle">
+A little message, for you.
+</p>
+
+<div class="letter-body">
+<span id="typedMessage"></span><span class="cursor" id="cursor"></span>
+</div>
+
+<p class="signature" id="signature">
+With love, ♡
+</p>
+
+<button class="continue" id="continueButton">
+CONTINUE ↗
+</button>
+
+<p class="music-note">♪ Melody of Christmas ♪</p>
+
+</div>
+</div>
+</section>
+
+<script>
+
+// SNOW
+
+const snow = document.getElementById("snow");
+
+for(let i=0;i<45;i++){
+
+  const flake = document.createElement("span");
+
+  flake.className = "flake";
+  flake.textContent = Math.random() > .5 ? "❄" : "✦";
+
+  flake.style.left = Math.random()*100+"%";
+  flake.style.fontSize = (8+Math.random()*13)+"px";
+  flake.style.animationDuration = (7+Math.random()*12)+"s";
+  flake.style.animationDelay = (Math.random()*10)+"s";
+
+  snow.appendChild(flake);
+}
+
+// PASSWORD
+
+const correctPassword = "1230";
+
+let enteredPassword = "";
+let unlocked = false;
+
+const dots = document.querySelectorAll(".dot");
+const status = document.getElementById("status");
+
+function updateDisplay(){
+
+  dots.forEach((dot,index)=>{
+    dot.classList.toggle(
+      "filled",
+      index < enteredPassword.length
+    );
+  });
+
+}
+
+function pressNumber(number){
+
+  if(unlocked) return;
+  if(enteredPassword.length >= 4) return;
+
+  enteredPassword += number;
+
+  updateDisplay();
+
+  if(enteredPassword.length === 4){
+    setTimeout(checkPassword,250);
+  }
+
+}
+
+function deleteNumber(){
+
+  if(unlocked) return;
+
+  enteredPassword = enteredPassword.slice(0,-1);
+  status.textContent = "";
+
+  updateDisplay();
+
+}
+
+function clearPassword(){
+
+  if(unlocked) return;
+
+  enteredPassword = "";
+  status.textContent = "";
+
+  updateDisplay();
+
+}
+
+function checkPassword(){
+
+  if(enteredPassword === correctPassword){
+
+    unlocked = true;
+
+    status.textContent = "Your little Christmas surprise awaits... ♡";
+
+    const music = document.getElementById("backgroundMusic");
+
+    music.volume = 0.55;
+
+    // Start music from the successful keypad interaction.
+    music.play().catch(error=>{
+      console.log("Playback was blocked:",error);
+    });
+
+    setTimeout(()=>{
+
+      document.getElementById("pageOne")
+        .classList.remove("active");
+
+      document.getElementById("pageTwo")
+        .classList.add("active");
+
+      startTyping();
+
+    },700);
+
+  }else{
+
+    status.textContent = "Oops! Try again. ♡";
+
+    setTimeout(()=>{
+
+      enteredPassword = "";
+
+      updateDisplay();
+
+      status.textContent = "";
+
+    },1000);
+
+  }
+
+}
+
+// MESSAGE
+
+const message = `Hi, Tine.
+
+Merry Christmas po, baby. ♡
+
+Honestly, hindi ko po alam kung saan ako magsisimula kasi ang dami ko pa rin pong gustong sabihin sa'yo.
+
+It's been four months na since I decided to end what we had. And I don't know if you're still waiting for me or if you're still holding on to the things I told you before.
+
+Pero if you're still waiting, Tine, I just want to tell you na you don't have to wait for me anymore.
+
+I know I told you before na aayusin ko lang yung past ko, but maybe you thought na once everything was okay, babalik ako sa'yo. Pero to be honest, hindi ko na rin po alam kung ano talaga ang mangyayari. And I don't want you to keep waiting for something na hindi ko kayang ipangako.
+
+Maybe it's better for you to move forward na lang. Hindi dahil wala akong pakialam sa'yo or walang meaning sa akin yung kung anong meron tayo. I just don't want you to spend more time waiting for me, especially when I can't give you any assurance about what might happen in the future.
+
+I also want to thank you for everything, Cristine.
+
+Thank you po for being so understanding, for being patient with me, and for all the love you showed me. Sobrang thankful po ako na nakilala kita. I appreciate everything you did for me, even the little things na maybe hindi ko masyadong napansin or na-appreciate noon.
+
+I'm sorry po sa lahat.
+
+Sorry kung nabigyan kita ng mixed signals. Sorry kung minsan hindi ko ma-explain nang maayos yung sarili ko. Sorry kung may times na dumidistansya ako instead of telling you what was really bothering me. And I'm also sorry kung naapektuhan yung studies mo because of what happened between us. I hope you didn't let our situation affect the things you've worked so hard for.
+
+Maybe hindi mo pa po maiintindihan ngayon kung bakit kailangan kong gawin 'to, pero I just want to be honest with you. Ayoko na rin pong magsinungaling or magbigay ng false hope.
+
+You know, you're also one of the people who taught me na hindi dapat magsinungaling. You became one of the reasons why I started taking honesty seriously. Although, the biggest reason why I chose not to lie anymore was because of something that happened when I was little. It left a mark on me and made me realize how much lying can affect and hurt other people.
+
+And Tine, please, take care of yourself po.
+
+Kumain ka lagi, okay? Huwag mong sanaying magpalipas ng gutom just because you're busy or may ginagawa ka. Ayoko pong napapabayaan mo yung sarili mo. If you're tired, please take a rest. Huwag mong masyadong abusuhin yung katawan mo. You also need time to breathe and recharge.
+
+About your studies naman, I really hope na bumalik yung spark mo sa pag-aaral. Sana bumalik yung dating sipag mo, your motivation, and your determination to do well in school.
+
+I still remember the Cristine na kilala ko before. Yung magaling sa school, mataas yung grades, and mataas yung scores sa tests and quizzes. I hope you find that motivation again. Sana sa 2027, maayos mo na lahat ng kailangan mong ayusin sa studies mo. I know you can do it po.
+
+Kahit wala na ako na nanonood sa'yo habang nagsusulat ka, kahit wala nang nakikipag-video call sa'yo gaya ng ginagawa ko dati, sana gawin mo pa rin yung best mo. Do it for yourself po. I hope you become that hardworking and determined girl again.
+
+And if someday may dumating ulit sa buhay mo, whether another M.U. or someone na magiging boyfriend mo, I hope you won't hide your feelings just to keep that person. If something hurts you, sabihin mo. If may hinanakit ka, don't keep it all to yourself. You don't have to pretend na okay ka just because ayaw mong mawala yung isang tao.
+
+I hope your next situationship, M.U., or relationship will be better. I hope you'll be with someone who listens to you, understands you, and makes you feel that your feelings matter.
+
+As for me, hindi ko naman po sasabihin na completely moved on na ako. Sometimes, naiisip pa rin kita, and there are times na nami-miss din kita.
+
+May bata nga po dito sa neighborhood namin na sobrang kahawig mo. Even the way that kid talks and the humor, parang ikaw na ikaw. Sometimes, kapag nami-miss kita, napapatingin ako sa batang 'yon kasi naaalala kita. It's funny how even the simplest things can remind you of someone.
+
+And honestly, minahal din naman kita, baby. Mahal na mahal kita noon, and I never doubted the feelings I had for you. Hindi ko lang talaga alam kung kailan nagbago yung lahat or kung kailan nawala yung spark. Maybe things just became different. Maybe this wasn't our time. I really don't know.
+
+And I also don't want to bring up what happened between us sa ML anymore. I don't want to keep mentioning something na naging dahilan ng misunderstanding natin. I don't want to hold on to that argument or use it against you. I realized na wala naman talaga akong karapatan na pagbawalan ka or pagbintangan ka just because I felt jealous. I know there were things I also needed to understand, and I don't want us to keep going back to something that's already in the past.
+
+Maybe mas okay na maging friends na lang tayo, if comfortable pa rin tayo with each other. Or maybe maging strangers ulit if that's what will help us move forward. I'll respect whatever you choose.
+
+And one more thing, baby.
+
+I don't think I'll ever use that callsign for someone else. Yung "baby" na 'yon, para sa'yo lang talaga. Even if someday magkaroon ako ng girlfriend, I don't think I'll use that same callsign again. It's something I shared with you, and I want to keep it that way. It's one of those little things na magiging part na lang ng memories ko about you.
+
+I hope everything gets better for you in 2027. Sana maging okay na lahat. Sana maging masaya ka, maging successful sa studies mo, and ma-achieve mo lahat ng goals mo.
+
+And maybe someday, if life allows it, I hope magkita pa rin tayo ulit. I don't know what will happen in the future, but I hope when that day comes, we're both doing better.
+
+I'm wishing you all the best, baby.
+
+Thank you for all the love you gave me. I appreciated every single bit of it, kahit hindi ko man palaging nasasabi or naipapakita.
+
+I'm really sorry for everything, Cristine.
+
+Please take care of yourself always, okay?
+
+Merry Christmas po, Tine.
+
+Thank you for everything, baby. ♡`;
+
+let typingIndex = 0;
+let typingStarted = false;
+
+function startTyping(){
+
+  if(typingStarted) return;
+
+  typingStarted = true;
+
+  const output = document.getElementById("typedMessage");
+  const cursor = document.getElementById("cursor");
+
+  function typeCharacter(){
+
+    if(typingIndex < message.length){
+
+      const character = message.charAt(typingIndex);
+
+      output.textContent += character;
+
+      typingIndex++;
+
+      let delay = 40;
+
+if(character === "\n") delay = 250;
+if(character === ".") delay = 350;
+if(character === "!") delay = 400;
+if(character === ",") delay = 120;
+
+      setTimeout(typeCharacter,delay);
+
+    }else{
+
+      cursor.style.display = "none";
+
+      document.getElementById("signature")
+        .classList.add("show");
+
+      document.getElementById("continueButton")
+        .classList.add("show");
+
+    }
+
+  }
+
+  typeCharacter();
+
+}
+
+// CONTINUE
+
+document.getElementById("continueButton")
+.addEventListener("click",()=>{
+
+  alert("Merry Christmas Baby! Thank you for reading. ♡");
+
+});
+
+</script>
+
+</body>
+</html>
